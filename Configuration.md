@@ -1,6 +1,6 @@
 # Settings
 
-```
+```lua
 --[[
 This is the equivilant of proxy_cache or fastcgi_cache Just better.
 lua_shared_dict html_cache 10m; #HTML pages cache
