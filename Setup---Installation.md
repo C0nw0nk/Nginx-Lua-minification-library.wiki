@@ -14,7 +14,7 @@ Once installed into your `nginx/conf/` folder.
 
 Add this to your HTTP block or it can be in a server or location block depending where you want this script to run for individual locations the entire server or every single website on the server.
 
-```
+```lua
 lua_shared_dict html_cache 10m; #HTML pages cache
 access_by_lua_file conf/lua/minify/minify.lua;
 ```
@@ -23,7 +23,7 @@ access_by_lua_file conf/lua/minify/minify.lua;
 
 This will run for all websites on the nginx server
 
-```
+```lua
 http {
 #nginx config settings etc
 lua_shared_dict html_cache 10m; #HTML pages cache
@@ -34,7 +34,7 @@ access_by_lua_file conf/lua/minify/minify.lua;
 
 This will make it run for this website only
 
-```
+```lua
 server {
 #nginx config settings etc
 lua_shared_dict html_cache 10m; #HTML pages cache
@@ -45,7 +45,7 @@ access_by_lua_file conf/lua/minify/minify.lua;
 
 This will run in this location block only
 
-```
+```lua
 location / {
 #nginx config settings etc
 lua_shared_dict html_cache 10m; #HTML pages cache
