@@ -19,7 +19,9 @@ access_by_lua_file minify.lua;
 #init_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 init_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.content_cache = {
 	{
 		".*", --regex match any site / path
@@ -107,7 +109,10 @@ server_name  localhost;
 set_by_lua $localized_global '
 
 local load = load
-local localized_global = [[localized_global = {} --define global var that script can read
+local localized_global = [[
+if localized_global == nil then --if global not exists
+localized_global = {} --define global var that script can read
+end
 localized_global.content_cache = {
 	{
 		".*", --regex match any site / path
